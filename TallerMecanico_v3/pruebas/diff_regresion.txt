@@ -1,0 +1,19 @@
+Comparacion de salidas del Proyecto 3 contra las salidas guardadas del Proyecto 2.
+Normalizacion explicita: fechas de cierre y timestamps de backup, que dependen del momento de ejecucion. Para el caso 8 se usan los cinco archivos binarios originales de P2. En el caso 7 se restaura vehiculos.bin desde el backup entre 7a y 7b.
+1a: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+1b: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+2a: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+2b: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+3a: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+3b: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+3c: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+4a: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+4b: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+5a: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+5b: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+5c: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+6a: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+6b: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+7a: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+7b: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno
+8: exit=0, diff_tras_normalizar=identico, diferencias_restantes=0, stderr=ninguno

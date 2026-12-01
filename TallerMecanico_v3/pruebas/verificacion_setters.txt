@@ -1,0 +1,2 @@
+setAnio(1900): rechazado; anio conservado=2020
+setPrecio(0): rechazado; registro repuesto no escrito

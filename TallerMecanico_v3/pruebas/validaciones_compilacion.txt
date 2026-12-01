@@ -1,0 +1,7 @@
+Caso 4 (una cadena agregada temporalmente): compilacion rechazada.
+error: static assertion failed: Mecanico debe mantener el mismo tamano que el struct del Proyecto 2 (176 bytes)
+error: static assertion failed: Mecanico debe ser trivialmente copiable para read/write byte a byte
+Tamano resultante en esta compilacion: 208 bytes (esperado: 176 bytes).
+
+Caso 6: compilacion rechazada.
+error: use of deleted function 'Validaciones::Validaciones()'
