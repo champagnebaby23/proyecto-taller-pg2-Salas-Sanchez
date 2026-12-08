@@ -16,6 +16,7 @@ Repuesto::Repuesto() {
     memset(this, 0, sizeof(Repuesto));
 }
 
+// Constructor
 Repuesto::Repuesto(const char* codigo, const char* nombre, const char* marca,
                    float precio, int stock, int stockMinimo) {
     memset(this, 0, sizeof(Repuesto));
@@ -33,6 +34,7 @@ Repuesto::Repuesto(const char* codigo, const char* nombre, const char* marca,
     }
 }
 
+// Getters
 int Repuesto::getId() const { return id; }
 const char* Repuesto::getCodigo() const { return codigo; }
 const char* Repuesto::getNombre() const { return nombre; }
@@ -44,6 +46,7 @@ bool Repuesto::estaEliminado() const { return eliminado; }
 time_t Repuesto::getFechaCreacion() const { return fechaCreacion; }
 time_t Repuesto::getFechaUltimaModificacion() const { return fechaUltimaModificacion; }
 
+// Setters
 bool Repuesto::setNombre(const char* n) {
     if (!Validaciones::textoValido(n, static_cast<int>(sizeof(nombre)))) {
         return false;

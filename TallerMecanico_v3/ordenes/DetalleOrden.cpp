@@ -7,6 +7,7 @@ DetalleOrden::DetalleOrden() {
     memset(this, 0, sizeof(DetalleOrden));
 }
 
+// Constructor con validaciones
 DetalleOrden::DetalleOrden(int idRepuesto, int cantidad, float precioUnitario) {
     memset(this, 0, sizeof(DetalleOrden));
     if (idRepuesto >= 1) {
@@ -18,10 +19,12 @@ DetalleOrden::DetalleOrden(int idRepuesto, int cantidad, float precioUnitario) {
     }
 }
 
+// Getters
 int DetalleOrden::getIdRepuesto() const { return idRepuesto; }
 int DetalleOrden::getCantidad() const { return cantidad; }
 float DetalleOrden::getPrecioUnitario() const { return precioUnitario; }
 
+// Setters
 bool DetalleOrden::setCantidad(int c) {
     if (c <= 0) {
         return false;

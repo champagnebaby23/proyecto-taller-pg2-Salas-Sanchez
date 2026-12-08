@@ -25,7 +25,6 @@ bool OperacionesVehiculos::agregar(Vehiculo& datos, string& motivoFallo) {
         return false;
     }
 
-    // Nivel 3: placa unica entre los vehiculos activos
     Vehiculo existente;
     string motivoBusqueda;
     if (buscarPorPlaca(datos.getPlaca(), existente, motivoBusqueda)) {

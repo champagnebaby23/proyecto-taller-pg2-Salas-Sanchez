@@ -9,6 +9,7 @@
 #include <cstring>
 using namespace std;
 
+// Garantiza que exista la carpeta de datos y que los archivos binarios de entidades existan y sean consistentes
 bool OperacionesTaller::inicializarSistemaArchivos(string& motivoFallo) {
     if (!GestorArchivos::asegurarDirectorioDatos(motivoFallo)) return false;
 
@@ -21,7 +22,7 @@ bool OperacionesTaller::inicializarSistemaArchivos(string& motivoFallo) {
         {RUTA_REPUESTOS, Repuesto::tamano()},
         {RUTA_ORDENES,   OrdenServicio::tamano()}
     };
-
+    // Garantiza que cada archivo exista y tenga un header consistente
     for (size_t i = 0; i < sizeof(archivos) / sizeof(archivos[0]); i++) {
         if (!GestorArchivos::inicializarArchivo(archivos[i].ruta,
                                                  archivos[i].tamanoRegistro)) {
@@ -33,6 +34,7 @@ bool OperacionesTaller::inicializarSistemaArchivos(string& motivoFallo) {
     return true;
 }
 
+// Carga el registro Taller desde datos/taller.bin, si no existe, devuelve primeraEjecucion = true y un Taller vacio
 bool OperacionesTaller::cargarTaller(Taller& t, bool& primeraEjecucion,
                                      string& motivoFallo) {
     bool noExiste = false;
@@ -53,6 +55,7 @@ bool OperacionesTaller::cargarTaller(Taller& t, bool& primeraEjecucion,
     return false;
 }
 
+// Guarda el registro Taller en datos/taller.bin, validando que sea completo y consistente
 bool OperacionesTaller::guardarTaller(const Taller& t, string& motivoFallo) {
     if (!t.cadenasTerminadas()) {
         motivoFallo = "Los datos del taller contienen cadenas sin terminador.";
@@ -69,11 +72,13 @@ bool OperacionesTaller::guardarTaller(const Taller& t, string& motivoFallo) {
     return true;
 }
 
+// Crea un backup de todos los archivos binarios del sistema, generando un nombre unico para la carpeta de respaldo
 bool OperacionesTaller::crearBackup(string& rutaGenerada,
                                     string& motivoFallo) {
     return GestorArchivos::crearBackupArchivos(rutaGenerada, motivoFallo);
 }
 
+// Verifica la integridad de todos los archivos binarios del sistema, reportando errores y contadores de registros fisicos
 void OperacionesTaller::verificarIntegridadSistema(vector<string>& errores,
                                                    int contadores[]) {
     errores.clear();

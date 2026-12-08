@@ -11,6 +11,7 @@
 #include <cstring>
 using namespace std;
 
+// Garantiza que exista la carpeta de datos y que los archivos binarios de entidades existan y sean consistentes
 bool OperacionesReportes::historialVehiculo(const char* placa,
                                             Vehiculo& vEncontrado,
                                             int desdeOrden,
@@ -66,6 +67,7 @@ bool OperacionesReportes::historialVehiculo(const char* placa,
     return !error && motivoFallo.empty();
 }
 
+// Funcion que devuelve los 10 repuestos mas consumidos en orden descendente, con su codigo, nombre y cantidad de unidades consumidas
 bool OperacionesReportes::topRepuestos(TopRepuesto top10[], int& cantEncontrados,
                                        string& motivoFallo) {
     cantEncontrados = 0;

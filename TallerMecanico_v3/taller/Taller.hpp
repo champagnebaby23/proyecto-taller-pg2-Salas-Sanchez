@@ -45,10 +45,11 @@ public:
     bool esCompleto() const;
     bool cadenasTerminadas() const;
 
-    // --- Tamano ---
+    // --- Tamanio ---
     static size_t tamano();
 };
 
+// static_asserts para garantizar compatibilidad con la fase 2
 static_assert(sizeof(Taller) == 360,
     "Taller debe mantener el mismo tamano que el struct del Proyecto 2 (360 bytes)");
 static_assert(is_trivially_copyable<Taller>::value,

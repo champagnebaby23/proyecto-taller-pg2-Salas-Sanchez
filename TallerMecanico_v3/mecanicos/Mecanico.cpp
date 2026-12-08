@@ -15,6 +15,7 @@ Mecanico::Mecanico() {
     memset(this, 0, sizeof(Mecanico));
 }
 
+// Constructor
 Mecanico::Mecanico(const char* nombre, const char* cedula,
                    const char* especialidad, const char* fechaIngreso) {
     memset(this, 0, sizeof(Mecanico));
@@ -28,6 +29,7 @@ Mecanico::Mecanico(const char* nombre, const char* cedula,
     }
 }
 
+// Getters
 int Mecanico::getId() const { return id; }
 const char* Mecanico::getNombre() const { return nombre; }
 const char* Mecanico::getCedula() const { return cedula; }
@@ -37,6 +39,7 @@ bool Mecanico::estaEliminado() const { return eliminado; }
 time_t Mecanico::getFechaCreacion() const { return fechaCreacion; }
 time_t Mecanico::getFechaUltimaModificacion() const { return fechaUltimaModificacion; }
 
+// Setters
 bool Mecanico::setNombre(const char* n) {
     if (!Validaciones::textoValido(n, static_cast<int>(sizeof(nombre)))) {
         return false;

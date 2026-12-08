@@ -23,17 +23,6 @@ inline constexpr const char* RUTA_ORDENES   = "datos/ordenes.bin";
 
 // ============================================================
 // CAPA DE PERSISTENCIA GENERICA CON TEMPLATES
-//
-// Interfaz minima requerida por GestorArchivos para todo T:
-//   - int getId() const
-//   - void setId(int)
-//   - bool estaEliminado() const
-//   - void setEliminado(bool)
-//   - void marcarComoEliminado()
-//   - void setFechaCreacion(time_t)
-//   - void setFechaUltimaModificacion(time_t)
-//   - static size_t tamano()
-//   - is_trivially_copyable<T>::value == true
 // ============================================================
 class GestorArchivos {
 private:
@@ -89,8 +78,6 @@ public:
     static int contarActivos(const char* ruta);
 
     // --- Recorrido secuencial generico ---
-    // Invoca callback(const T& registro) por cada registro fisico (1..cantidadRegistros).
-    // Si callback retorna false, detiene el recorrido anticipadamente.
     template <typename T, typename Func>
     static bool recorrer(const char* ruta, Func callback, string& motivoFallo);
 };

@@ -13,6 +13,7 @@ void copiarCampo(char* destino, size_t tamDestino, const char* origen) {
 }
 } // namespace
 
+// Constructores
 OrdenServicio::OrdenServicio()
     : id(0),
       idVehiculo(0),
@@ -57,6 +58,7 @@ OrdenServicio::OrdenServicio(int idVehiculo, int idMecanico,
     }
 }
 
+// Getters
 int OrdenServicio::getId() const { return id; }
 int OrdenServicio::getIdVehiculo() const { return idVehiculo; }
 int OrdenServicio::getIdMecanico() const { return idMecanico; }
@@ -168,6 +170,7 @@ bool OrdenServicio::quitarDetalle(int idRepuesto) {
     numDetalles--;
     return true;
 }
+
 
 float OrdenServicio::calcularTotal() const {
     if (!detallesValidos() || !isfinite(manoObra) || manoObra < 0.0f) {

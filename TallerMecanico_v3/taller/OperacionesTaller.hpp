@@ -8,16 +8,18 @@ using namespace std;
 
 // ============================================================
 // OPERACIONES DE DOMINIO: TALLER Y MANTENIMIENTO DEL SISTEMA
-// Inicializacion de archivos, configuracion del taller,
-// respaldos y verificacion de integridad referencial.
 // ============================================================
+
+// Clase de operaciones de dominio relacionadas con el taller y la integridad del sistema
 class OperacionesTaller {
 private:
+    // Evita instanciacion y copia de la clase
     OperacionesTaller() = delete;
     OperacionesTaller(const OperacionesTaller&) = delete;
     OperacionesTaller& operator=(const OperacionesTaller&) = delete;
 
 public:
+    // Se nombran las funciones
     static bool inicializarSistemaArchivos(string& motivoFallo);
     static bool cargarTaller(Taller& t, bool& primeraEjecucion,
                              string& motivoFallo);

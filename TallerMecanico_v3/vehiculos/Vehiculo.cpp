@@ -15,6 +15,7 @@ Vehiculo::Vehiculo() {
     memset(this, 0, sizeof(Vehiculo));
 }
 
+// Constructor
 Vehiculo::Vehiculo(const char* placa, const char* marca, const char* modelo,
                    int anio, int kilometraje, const char* nombreProp,
                    const char* cedulaProp, const char* telProp) {
@@ -33,6 +34,7 @@ Vehiculo::Vehiculo(const char* placa, const char* marca, const char* modelo,
     setTelefonoPropietario(telProp);
 }
 
+// Getters
 int Vehiculo::getId() const { return id; }
 const char* Vehiculo::getPlaca() const { return placa; }
 const char* Vehiculo::getMarca() const { return marca; }
@@ -46,6 +48,7 @@ bool Vehiculo::estaEliminado() const { return eliminado; }
 time_t Vehiculo::getFechaCreacion() const { return fechaCreacion; }
 time_t Vehiculo::getFechaUltimaModificacion() const { return fechaUltimaModificacion; }
 
+// Setters
 bool Vehiculo::setMarca(const char* m) {
     if (!Validaciones::textoValido(m, static_cast<int>(sizeof(marca)))) {
         return false;

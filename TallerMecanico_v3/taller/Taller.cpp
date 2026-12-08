@@ -5,16 +5,19 @@
 using namespace std;
 
 namespace {
+// Copia un campo de cadena a otro, asegurando que el destino quede terminado y sin basura
 void copiarCampo(char* destino, size_t tamDestino, const char* origen) {
     memset(destino, 0, tamDestino);
     strcpy(destino, origen);
 }
 } // namespace
 
+// Funciones de la clase Taller
 Taller::Taller() {
     memset(this, 0, sizeof(Taller));
 }
 
+// Constructor 
 Taller::Taller(const char* nombre, const char* rif,
                const char* direccion, const char* telefono) {
     memset(this, 0, sizeof(Taller));
@@ -24,6 +27,7 @@ Taller::Taller(const char* nombre, const char* rif,
     setTelefono(telefono);
 }
 
+// Getters
 const char* Taller::getNombre() const { return nombre; }
 const char* Taller::getRif() const { return rif; }
 const char* Taller::getDireccion() const { return direccion; }
@@ -31,6 +35,7 @@ const char* Taller::getTelefono() const { return telefono; }
 time_t Taller::getFechaCreacion() const { return fechaCreacion; }
 time_t Taller::getFechaUltimaModificacion() const { return fechaUltimaModificacion; }
 
+// Setters con validacion
 bool Taller::setNombre(const char* n) {
     if (!Validaciones::textoValido(n, static_cast<int>(sizeof(nombre)))) {
         return false;
