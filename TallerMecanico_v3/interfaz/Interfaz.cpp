@@ -1160,24 +1160,24 @@ void Interfaz::menuReportes() {
             cout << "\n--- FACTURACION POR MECANICO ---" << endl;
             if (OperacionesReportes::facturacionMecanicos(filas, cantFilas, hayMas,
                                                           motivoFallo)) {
-                cout << "╔══════════════════════╦═══════════╦═══════════╦═══════════╗"
+                cout << "==========================================================="
                           << endl;
-                cout << "║ Mecanico             ║  Ordenes  ║  M. obra  ║ Repuestos ║"
+                cout << "| Mecanico             |  Ordenes  |  M. obra  | Repuestos |"
                           << endl;
-                cout << "╠══════════════════════╬═══════════╬═══════════╬═══════════╣"
+                cout << "==========================================================="
                           << endl;
                 for (int i = 0; i < cantFilas; i++) {
                     string nom = string(filas[i].nombre) +
                                       (filas[i].dadoDeBaja ? " (BAJA)" : "");
-                    cout << "║ " << left << setw(21) << nom.substr(0, 21)
-                              << "║ " << right << setw(9)
+                    cout << "| " << left << setw(21) << nom.substr(0, 21)
+                              << "| " << right << setw(9)
                               << filas[i].ordenesCerradas
-                              << " ║ " << fixed << setprecision(2)
+                              << " | " << fixed << setprecision(2)
                               << setw(9) << filas[i].totalManoObra
-                              << " ║ " << setw(9) << filas[i].totalRepuestos
-                              << " ║" << endl;
+                              << " | " << setw(9) << filas[i].totalRepuestos
+                              << " |" << endl;
                 }
-                cout << "╚══════════════════════╩═══════════╩═══════════╩═══════════╝"
+                cout << "==========================================================="
                           << endl;
                 if (hayMas) {
                     cout << "AVISO: Existen mas mecanicos en el archivo. Se muestran los primeros "
@@ -1225,28 +1225,28 @@ void Interfaz::menuMantenimiento() {
             }
             if (!errores.empty()) cout << endl;
 
-            cout << "╔═══════════════════════════════════════════════════════╗"
+            cout << "========================================================="
                       << endl;
-            cout << "║          REPORTE DE INTEGRIDAD DEL SISTEMA            ║"
+            cout << "|          REPORTE DE INTEGRIDAD DEL SISTEMA            |"
                       << endl;
-            cout << "╠═══════════════════════════════════════════════════════╣"
+            cout << "========================================================="
                       << endl;
-            cout << "║ Vehiculos verificados : " << left << setw(30)
-                      << contadores[0] << "║" << endl;
-            cout << "║ Mecanicos verificados : " << left << setw(30)
-                      << contadores[1] << "║" << endl;
-            cout << "║ Repuestos verificados : " << left << setw(30)
-                      << contadores[2] << "║" << endl;
-            cout << "║ Ordenes verificadas   : " << left << setw(30)
-                      << contadores[3] << "║" << endl;
-            cout << "║                                                       ║"
+            cout << "| Vehiculos verificados : " << left << setw(30)
+                      << contadores[0] << "|" << endl;
+            cout << "| Mecanicos verificados : " << left << setw(30)
+                      << contadores[1] << "|" << endl;
+            cout << "| Repuestos verificados : " << left << setw(30)
+                      << contadores[2] << "|" << endl;
+            cout << "| Ordenes verificadas   : " << left << setw(30)
+                      << contadores[3] << "|" << endl;
+            cout << "|                                                       |"
                       << endl;
-            cout << "║ Problemas encontrados : " << left << setw(30)
-                      << errores.size() << "║" << endl;
-            cout << "║ Estado: " << left << setw(46)
+            cout << "| Problemas encontrados : " << left << setw(30)
+                      << errores.size() << "|" << endl;
+            cout << "| Estado: " << left << setw(46)
                       << (errores.empty() ? "SISTEMA INTEGRO" : "REQUIERE ATENCION")
-                      << "║" << endl;
-            cout << "╚═══════════════════════════════════════════════════════╝"
+                      << "|" << endl;
+            cout << "========================================================="
                       << endl;
         }
     } while (opcion != 0);
@@ -1286,20 +1286,20 @@ int Interfaz::ejecutar() {
 
     int opcion;
     do {
-        cout << "\n╔═══════════════════════════════════════════╗" << endl;
-        cout << "║       SISTEMA DE GESTION DE TALLER        ║" << endl;
-        cout << "║ Taller: " << left << setw(33)
-                  << string(tallerActual.getNombre()).substr(0, 33) << " ║"
+        cout << "\n=============================================" << endl;
+        cout << "|       SISTEMA DE GESTION DE TALLER        |" << endl;
+        cout << "| Taller: " << left << setw(33)
+                  << string(tallerActual.getNombre()).substr(0, 33) << " |"
                   << endl;
-        cout << "╠═══════════════════════════════════════════╣" << endl;
-        cout << "║ 1. Gestion de Vehiculos                   ║" << endl;
-        cout << "║ 2. Gestion de Mecanicos                   ║" << endl;
-        cout << "║ 3. Inventario de Repuestos                ║" << endl;
-        cout << "║ 4. Ordenes de Servicio                    ║" << endl;
-        cout << "║ 5. Reportes                               ║" << endl;
-        cout << "║ 6. Mantenimiento                          ║" << endl;
-        cout << "║ 0. Salir                                  ║" << endl;
-        cout << "╚═══════════════════════════════════════════╝" << endl;
+        cout << "=============================================" << endl;
+        cout << "| 1. Gestion de Vehiculos                   |" << endl;
+        cout << "| 2. Gestion de Mecanicos                   |" << endl;
+        cout << "| 3. Inventario de Repuestos                |" << endl;
+        cout << "| 4. Ordenes de Servicio                    |" << endl;
+        cout << "| 5. Reportes                               |" << endl;
+        cout << "| 6. Mantenimiento                          |" << endl;
+        cout << "| 0. Salir                                  |" << endl;
+        cout << "=============================================" << endl;
 
         opcion = leerEnteroSeguro("Seleccione una opcion: ", 0, 6);
 
